@@ -1,0 +1,57 @@
+{
+  "agent_name": "Web AI Agent Phân tích Dữ liệu — Nhóm 7 (Lớp QTKD2)",
+  "course": "DA301 — Kỹ năng Phân tích Dữ liệu cùng AI Agent",
+  "exam_topic": "Đề 09 — Công ty Phân phối Thiết bị Thành Công",
+  "institution": "Bộ Khoa học và Công nghệ — Học viện Công nghệ Bưu chính Viễn thông",
+  "year": 2026,
+  "raw_data_directory": "du_lieu_goc/ (Read-only, giữ nguyên 100% dữ liệu gốc)",
+  "output_directory": "ket_qua/ (Lưu tách biệt toàn bộ kết quả xử lý, bảng phân tích, biểu đồ, nhật ký & báo cáo)",
+  "deterministic_engine": {
+    "currency_rounding": "Python Decimal ROUND_HALF_UP (làm tròn VNĐ đến hàng đồng)",
+    "independent_crosscheck": "SQLite 3 in-memory SQL engine (yêu cầu 6/6 KPI diff = 0)",
+    "anti_fanout_join": "Gộp events.csv theo record_id về 1 dòng trước khi left join; đối soát targets.csv ở mức (month, branch_id)",
+    "no_forecast_guardrail": true
+  },
+  "hitl_checkpoints": [
+    {
+      "gate": "HITL Gate 1 — Input Schema Check",
+      "condition": "Đủ 12 cột chuẩn sau schema_mapping.json; ngắt mạch nếu thiếu cột bắt buộc"
+    },
+    {
+      "gate": "HITL Gate 2 — Quarantine Threshold",
+      "threshold_pct": 5.0,
+      "actual_de09_pct": 5.94,
+      "action": "Tự động dừng chờ con người rà soát 6 nhóm lỗi trước khi chạy KPI"
+    },
+    {
+      "gate": "HITL Gate 3 — Control Total & Output Audit",
+      "condition": "SQLite 6/6 diff = 0, cộng tính 4 chiều = 100% ΔLNG, 0 nội dung dự báo"
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill_1_data_prep",
+      "file": "skills/skill_1_data_prep.py",
+      "owner": "Lê Thị Quỳnh Anh",
+      "purpose": "Chuẩn hóa cột A/B, tách clean/quarantine/duplicates có lưu vết & đối soát Δ = 0"
+    },
+    {
+      "id": "skill_2_eda",
+      "file": "skills/skill_2_eda.py",
+      "owner": "Trần Gia Bảo",
+      "purpose": "Thống kê mô tả COMPLETED, 4 biểu đồ EDA, tương quan Pearson/Spearman, thanh tra ngoại lai & giả thuyết H1–H2"
+    },
+    {
+      "id": "skill_3_kpi",
+      "file": "skills/skill_3_kpi.py",
+      "owner": "Hà Thuỳ Dương (B25DTQT115)",
+      "purpose": "Tính 06 KPI chuẩn công thức Decimal ROUND_HALF_UP & đối chiếu độc lập SQLite 3 (diff = 0)"
+    },
+    {
+      "id": "skill_4_diagnostics",
+      "file": "skills/skill_4_diagnostics.py",
+      "owner": "Hoàng Kim Huệ",
+      "purpose": "Phân rã đóng góp Q3–Q4 qua 4 chiều + Chi nhánh, PVM, kiểm định H1–H2, 3 Insights & 2 Hành động (đủ 4 mục)"
+    }
+  ]
+}

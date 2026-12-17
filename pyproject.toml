@@ -1,0 +1,13 @@
+[project]
+name = "cuoimonqtkd"
+version = "1.0.0"
+description = "DataPilot AI - Web AI Agent phan tich du lieu (DA301 De 08 & De 09)"
+requires-python = ">=3.9"
+dependencies = [
+    "typing-extensions==4.12.2",
+    "openpyxl==3.1.5",
+    "python-docx==1.1.2",
+]
+
+[project.scripts]
+app = "app:app"

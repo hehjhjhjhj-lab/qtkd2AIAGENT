@@ -1,0 +1,31 @@
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Runtime outputs & local mutable SQLite stores (never commit runtime DBs)
+outputs/
+datapilot_projects.db
+datapilot_admin.db
+*.db-journal
+*.db-wal
+*.db-shm
+!de08_ket_qua/galaxy_cinema_agg.db
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Vercel & IDE local state
+.vercel/
+.vscode/
+.idea/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
